@@ -1,0 +1,238 @@
+
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>สัตว์ทะเลน่ารัก – Cute Sea Friends</title>
+  <meta name="description" content="รวมการ์ตูนสัตว์ทะเลน่ารัก พร้อมคำอธิบายสั้น ๆ โทนสีฟ้า-ขาว-น้ำเงิน"/>
+  <style>
+    :root{
+      --blue:#46b3ff;        
+      --navy:#0f3d6e; 
+      --sky:#e6f6ff;       
+      --white:#ffffff;       
+      --ink:#143b63;     
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family: "Kanit",system-ui,-apple-system,Segoe UI,Roboto,"Noto Sans Thai",sans-serif; color:var(--ink);}
+    body{background:linear-gradient(180deg,var(--sky),#f7fbff 40%, var(--sky));}
+
+    /* Header */
+    .hero{
+      position:relative; overflow:hidden; text-align:center; padding:64px 20px 32px; color:var(--white);
+      background: radial-gradient(1200px 600px at 80% -20%, rgba(255,255,255,.25), transparent 60%),
+                  linear-gradient(160deg, var(--navy), #1c5aa3 60%, var(--blue));
+      box-shadow: 0 10px 30px rgba(15,61,110,.25) inset;
+    }
+    .hero h1{margin:0;font-size: clamp(28px, 5vw, 56px);letter-spacing:.5px}
+    .hero p{margin:12px auto 0;max-width:720px;opacity:.95}
+
+    /* คลื่นสวย ๆ ใต้หัว */
+    .waves{position:relative;height:70px;background:linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,.8));}
+    .waves:before,.waves:after{
+      content:""; position:absolute; left:0; right:0; height:100%;
+      background-repeat: repeat-x; opacity:.65;
+      background-size:1200px 70px;
+    }
+    .waves:before{top:-10px;background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="70" viewBox="0 0 1200 70"><path fill="%23e6f6ff" d="M0 35 Q150 55 300 35 T600 35 T900 35 T1200 35 V70 H0 Z"/></svg>');}
+    .waves:after{top:0;background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="70" viewBox="0 0 1200 70"><path fill="%23ffffff" d="M0 45 Q150 65 300 45 T600 45 T900 45 T1200 45 V70 H0 Z"/></svg>');}
+
+    /* แถบเครื่องมือ */
+    .toolbar{max-width:1100px;margin:-28px auto 24px; padding:16px; display:flex; gap:12px; flex-wrap:wrap; justify-content:center}
+    .tool{flex:1 1 280px; display:flex; align-items:center; gap:10px; background:var(--white); border:1px solid #dceeff;border-radius:16px;padding:12px 14px; box-shadow:0 6px 18px rgba(15,61,110,.08)}
+    .tool input{flex:1;border:none;outline:none;background:transparent;font-size:16px;color:var(--ink)}
+    .chipbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+    .chip{border:1px solid #cfe8ff;color:var(--navy);background:#f0f8ff;padding:8px 12px;border-radius:999px;cursor:pointer;font-size:14px}
+    .chip.active{background:var(--navy); color:var(--white); border-color:transparent}
+
+    /* กริดการ์ด */
+    .grid{max-width:1100px; margin:8px auto 80px; padding:0 16px; display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap:18px}
+    .card{position:relative; background:var(--white); border:1px solid #dceeff; border-radius:20px; padding:18px; box-shadow:0 8px 24px rgba(15,61,110,.08); transition: transform .2s ease, box-shadow .2s ease}
+    .card:hover{transform: translateY(-4px); box-shadow:0 12px 30px rgba(15,61,110,.15)}
+    .badge{position:absolute; top:12px; right:12px; background:linear-gradient(135deg,var(--blue),#89d1ff); color:var(--navy); font-weight:700; padding:6px 10px; border-radius:999px; font-size:12px; box-shadow:0 2px 6px rgba(70,179,255,.4)}
+    .pic{font-size:54px; line-height:1; display:grid; place-items:center; width:100%; height:90px;}
+    .name{font-size:20px; font-weight:700; color:var(--navy); margin:6px 0 4px}
+    .desc{font-size:14.5px; color:#2a527f}
+
+    /* เอฟเฟกต์ลอยน้ำเบา ๆ */
+    .float{animation:float 4.5s ease-in-out infinite}
+    .float:nth-child(odd){animation-duration:5.5s}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+    /* ปุ่มกลับขึ้นบน */
+    .toTop{position:fixed; right:18px; bottom:18px; background:var(--navy); color:#fff; border:none; padding:12px 14px; border-radius:14px; box-shadow:0 10px 20px rgba(15,61,110,.25); cursor:pointer}
+
+    /* ฟุตเตอร์ */
+    footer{background:linear-gradient(180deg, transparent, rgba(15,61,110,.06)); text-align:center; color:#2a527f; padding:26px 16px}
+  </style>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="hero">
+    <h1>🐳 สัตว์ทะเลน่ารัก (Cartoon Sea Friends)</h1>
+    <p>รวมเพื่อนทะเลในโทนสีฟ้า–ขาว–น้ำเงิน พร้อมคำอธิบายสั้น ๆ ให้ได้ทั้งความรู้และความน่ารัก 💙</p>
+  </header>
+  <div class="waves" aria-hidden="true"></div>
+
+  <section class="toolbar">
+    <div class="tool" role="search">
+      <span>🔎</span>
+      <input id="search" placeholder="พิมพ์ค้นหา: ปลาโลมา, ปลานีโม่, เต่าทะเล..." />
+    </div>
+    <div class="chipbar" id="chips">
+      <button class="chip active" data-filter="all">ทั้งหมด</button>
+      <button class="chip" data-filter="ปลา">ปลา</button>
+      <button class="chip" data-filter="ไม่มีกระดูกสันหลัง">ไม่มีกระดูกสันหลัง</button>
+      <button class="chip" data-filter="สัตว์เลี้ยงลูกด้วยนม">สัตว์เลี้ยงลูกด้วยนม</button>
+      <button class="chip" data-filter="อื่น ๆ">อื่น ๆ</button>
+    </div>
+  </section>
+
+  <main class="grid" id="grid">
+    <!-- การ์ดแต่ละใบ: ใช้อีโมจิเป็นรูปการ์ตูนให้ดูน่ารัก -->
+    <!-- ใช้ data-name และ data-tags สำหรับค้นหา/กรอง -->
+
+    <article class="card float" data-name="ปลาโลมา โลมา Dolphin" data-tags="สัตว์เลี้ยงลูกด้วยนม ปลา">
+      <div class="badge">ฮิต</div>
+      <div class="pic" aria-hidden="true">🐬</div>
+      <div class="name">ปลาโลมา</div>
+      <p class="desc">นักว่ายน้ำผู้ฉลาด ร่าเริง ชอบกระโดดเหนือผิวน้ำ และสื่อสารกันด้วยเสียงคลิก ๆ</p>
+    </article>
+
+    <article class="card float" data-name="ปลาวาฬ วาฬ Whale" data-tags="สัตว์เลี้ยงลูกด้วยนม">
+      <div class="pic" aria-hidden="true">🐳</div>
+      <div class="name">ปลาวาฬสีน้ำเงิน</div>
+      <p class="desc">ยักษ์ใหญ่ใจดีของท้องทะเล แม้ตัวโตมากแต่กินแพลงก์ตอนเป็นหลัก นุ่มนวลและสงบ</p>
+    </article>
+
+    <article class="card float" data-name="ปลาการ์ตูน นีโม่ Clownfish" data-tags="ปลา">
+      <div class="pic" aria-hidden="true">🐠</div>
+      <div class="name">ปลาการ์ตูน (นีโม่)</div>
+      <p class="desc">เจ้าตัวจิ๋วสีส้มลายขาว อาศัยอยู่กับดอกไม้ทะเลเป็นเพื่อนซี้ ชอบซ่อนตัวน่าหยิก</p>
+    </article>
+
+    <article class="card float" data-name="ปลาปักเป้า Pufferfish" data-tags="ปลา">
+      <div class="pic" aria-hidden="true">🐡</div>
+      <div class="name">ปลาปักเป้า</div>
+      <p class="desc">เวลาตกใจจะพองตัวกลมดิ๊กเหมือนบอล ดูโก๊ะ ๆ แต่น่ารักสุด ๆ</p>
+    </article>
+
+    <article class="card float" data-name="ปลาหมึกยักษ์ หมึก Octopus" data-tags="ไม่มีกระดูกสันหลัง">
+      <div class="pic" aria-hidden="true">🐙</div>
+      <div class="name">หมึกยักษ์</div>
+      <p class="desc">แขนแปดเส้นแสนยืดหยุ่น เก่งพรางตัว เปลี่ยนสีได้ไวราวเวทมนตร์</p>
+    </article>
+
+    <article class="card float" data-name="ปลาหมึกกล้วย ปลาหมึก Squid" data-tags="ไม่มีกระดูกสันหลัง">
+      <div class="pic" aria-hidden="true">🦑</div>
+      <div class="name">หมึกกล้วย</div>
+      <p class="desc">นักฉีดหมึกตัวเล็ก ว่ายน้ำรวดเร็วเหมือนจรวดจิ๋วแห่งโลกใต้น้ำ</p>
+    </article>
+
+    <article class="card float" data-name="ปู Crab" data-tags="ไม่มีกระดูกสันหลัง">
+      <div class="pic" aria-hidden="true">🦀</div>
+      <div class="name">ปูแดง</div>
+      <p class="desc">ตัวเตี้ยเดินข้าง คีมแหลมคู่ใจ คอยหนีบหยอกเพื่อน ๆ อย่างขี้เล่น</p>
+    </article>
+
+    <article class="card float" data-name="เต่าทะเล Sea Turtle" data-tags="อื่น ๆ">
+      <div class="pic" aria-hidden="true">🐢</div>
+      <div class="name">เต่าทะเล</div>
+      <p class="desc">ผู้เฒ่าแห่งมหาสมุทร ว่ายนุ่มนวลและกลับมาวางไข่ที่ชายหาดบ้านเกิด</p>
+    </article>
+
+    <article class="card float" data-name="ม้าน้ำ Seahorse" data-tags="ปลา">
+      <div class="pic" aria-hidden="true">🐟</div>
+      <div class="name">ม้าน้ำการ์ตูน</div>
+      <p class="desc">รูปร่างเหมือนม้าตัวจิ๋ว ลอยตัวตั้งตรง คุณพ่อเป็นฝ่ายอุ้มท้องลูกนะ!</p>
+    </article>
+
+    <article class="card float" data-name="แมงกะพรุน Jellyfish" data-tags="ไม่มีกระดูกสันหลัง">
+      <div class="pic" aria-hidden="true">🎐</div>
+      <div class="name">แมงกะพรุน</div>
+      <p class="desc">ลอยละล่องเหมือนโคมลอยในน้ำ โปร่งใสระยิบระยับ น่าดูเหมือนฝัน</p>
+    </article>
+
+    <article class="card float" data-name="โลมาเพื่อนซี้ Dolphin" data-tags="สัตว์เลี้ยงลูกด้วยนม">
+      <div class="pic" aria-hidden="true">🐬</div>
+      <div class="name">โลมากระดิ่ง</div>
+      <p class="desc">ชอบเล่นคลื่น เคียงข้างเรือ โดดสูงโชว์ท่ากลางแดดเช้า</p>
+    </article>
+
+    <article class="card float" data-name="วาฬเพชฌฆาต Orca" data-tags="สัตว์เลี้ยงลูกด้วยนม">
+      <div class="pic" aria-hidden="true">⚫️</div>
+      <div class="name">วาฬเพชฌฆาต (ออร์กา)</div>
+      <p class="desc">ลายขาวดำคอนทราสต์ หล่อเท่ มีทีมเวิร์คดีเยี่ยมในการล่า</p>
+    </article>
+
+    <article class="card float" data-name="ปลากระเบน Stingray" data-tags="ปลา">
+      <div class="pic" aria-hidden="true">🛸</div>
+      <div class="name">ปลากระเบน</div>
+      <p class="desc">แผ่นปีกนิ่มโบยบินใต้น้ำ ลื่นไหลเหมือนพรมวิเศษ</p>
+    </article>
+
+    <article class="card float" data-name="หอยสังข์ Conch Shell" data-tags="อื่น ๆ">
+      <div class="pic" aria-hidden="true">🐚</div>
+      <div class="name">หอยสังข์</div>
+      <p class="desc">เปลือกเป็นเกลียวสวย สีพาสเทลวาว ๆ ซ่อนตัวอยู่ข้างในอย่างอ่อนโยน</p>
+    </article>
+
+    <article class="card float" data-name="ปะการัง Coral" data-tags="อื่น ๆ">
+      <div class="pic" aria-hidden="true">🪸</div>
+      <div class="name">สวนปะการัง</div>
+      <p class="desc">หมู่บ้านของปลาน้อยมากมาย สีสันสดใสเหมือนสวนดอกไม้ใต้ทะเล</p>
+    </article>
+
+    <article class="card float" data-name="นากทะเล Sea Otter" data-tags="สัตว์เลี้ยงลูกด้วยนม">
+      <div class="pic" aria-hidden="true">🦦</div>
+      <div class="name">นากทะเล</div>
+      <p class="desc">ชอบลอยตัวบนหลัง พลิกหอยด้วยหินตัวโปรด ดูเพลินสุด ๆ</p>
+    </article>
+
+    <article class="card float" data-name="เพนกวิน Penguin" data-tags="สัตว์เลี้ยงลูกด้วยนม อื่น ๆ">
+      <div class="pic" aria-hidden="true">🐧</div>
+      <div class="name">เพนกวินทะเลใต้</div>
+      <p class="desc">เดินดุ๊กดิ๊กน่ารัก ว่ายน้ำเร็วปรี๊ด เป็นนักดำน้ำสุดคล่องแคล่ว</p>
+    </article>
+
+  </main>
+
+  <button class="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆️ กลับขึ้นบน</button>
+
+  <footer>
+    สร้างด้วยความรักต่อท้องทะเล 💙 | ใช้อีโมจิเป็นรูปการ์ตูนเพื่อความน่ารักและโหลดไว
+  </footer>
+
+  <script>
+    // ค้นหาแบบเรียลไทม์ตามชื่อ/คำหลัก
+    const search = document.getElementById('search');
+    const grid = document.getElementById('grid');
+    const chips = document.getElementById('chips');
+    const cards = [...grid.querySelectorAll('.card')];
+
+    function applyFilter(){
+      const q = (search.value || '').toLowerCase().trim();
+      const activeChip = chips.querySelector('.chip.active');
+      const tag = activeChip ? activeChip.dataset.filter : 'all';
+
+      cards.forEach(card=>{
+        const name = card.dataset.name.toLowerCase();
+        const tags = (card.dataset.tags||'').split(' ');
+        const matchText = !q || name.includes(q);
+        const matchTag = tag==='all' || tags.includes(tag);
+        card.style.display = (matchText && matchTag) ? '' : 'none';
+      });
+    }
+
+    search.addEventListener('input', applyFilter);
+    chips.addEventListener('click', (e)=>{
+      if(e.target.classList.contains('chip')){
+        chips.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+        e.target.classList.add('active');
+        applyFilter();
+      }
+    });
+  </script>
+</body>
+</html>
